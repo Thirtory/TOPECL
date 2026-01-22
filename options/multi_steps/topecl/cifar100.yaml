@@ -1,0 +1,77 @@
+######### Basic Settings #########
+basic:
+    device: '0'
+    seed: [42, 100, 1993]  # 42, 100, 1993, 13, 858, 2024
+
+    dataset: cifar100
+    shuffle: false
+
+    method: topecl
+    method_type: multi_steps
+    eval_metric: acc
+
+    backbone: openai_ViT-B/16
+    # backbone: timm_vit_base_patch16_224
+    # backbone: timm_vit_base_patch16_224_in21k
+    # backbone: timm_vit_base_patch16_224_dino
+    # backbone: openai_ViT-L/14
+    # backbone: open_clip_ViT-B-16
+    # backbone: timm_hf_hub:timm/vit_base_patch16_224
+    save_models: true
+
+    # ######### Exampler Hyperparameters #########
+    # memory_size: 2000
+    # fixed_memory: false
+    # sampling_method: herding # herding, random, closest_to_mean 
+
+    # apply_nme: true
+
+    ######### Task Settings, unimportant in Joint #########
+    # for some datasets(e.g. MedMNist), this will be ignored
+    split_dataset: true
+    init_cls: 10
+    increment: 10
+    
+    note: standard_template_config_yaml
+
+    openset_test: true
+
+######### Method's Hyperparameters #########
+special:
+    backbone_pretrained: null
+    # backbone_pretrained: datacomp_xl_s13b_b90k
+    # backbone_pretrained: orig_in21k
+    text_encoder: openai_ViT-B/16
+    # text_encoder: openai_ViT-L/14
+    # text_encoder: open_clip_ViT-B-16
+    text_encoder_pretrained: null
+    # text_encoder_pretrained: datacomp_xl_s13b_b90k
+    sample_per_class: 1
+    # sample_per_class: 4
+    text_template: "a photo of a {}."
+    semantic_scale: 1.0
+    mlp1_dim: 512
+    mlp2_dim: 64
+    stage2_epoch: 5
+    infer_eval_mode: ['LCLS']
+    fe_lrscale_firstepoch: 0.001
+
+######### Experiment Settings for Datasets #########
+options:
+    # experiment settings for cifar100
+    cifar100:
+        openai_ViT-B/16:
+        # timm_vit_base_patch16_224_dino:
+        # openai_ViT-L/14:
+        # open_clip_ViT-B-16:
+            img_size: 224
+            epochs: 20 # 120
+            batch_size: 32
+            # batch_size: 128
+            num_workers: 4
+            
+            opt_type: adamw
+            lrate: 0.001
+            weight_decay: 0.000
+            
+            scheduler: cos
